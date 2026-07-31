@@ -1,0 +1,138 @@
+{
+  "info": {
+    "name": "EternaPiel API - Proyecto completo (AA5-EV03 / EV04)",
+    "description": "Coleccion de pruebas para todos los servicios del backend eternapiel-api: Ventas y Autenticacion (evidencia GA7-220501096-AA5-EV04).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "base_url", "value": "http://localhost:8080" }
+  ],
+  "item": [
+    {
+      "name": "Ventas",
+      "item": [
+        {
+          "name": "1. Listar todas las ventas",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": { "raw": "{{base_url}}/api/ventas", "host": ["{{base_url}}"], "path": ["api", "ventas"] },
+            "description": "Respuesta esperada: 200 OK con el arreglo de ventas."
+          }
+        },
+        {
+          "name": "2. Crear una venta",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"cliente\": \"María Pérez\",\n  \"producto\": \"Conjunto de encaje\",\n  \"cantidad\": 2,\n  \"precio\": 89900,\n  \"fecha\": \"2026-07-24\"\n}"
+            },
+            "url": { "raw": "{{base_url}}/api/ventas", "host": ["{{base_url}}"], "path": ["api", "ventas"] },
+            "description": "Respuesta esperada: 201 Created con la venta creada (incluye su id)."
+          }
+        },
+        {
+          "name": "3. Consultar una venta por id",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": { "raw": "{{base_url}}/api/ventas/1", "host": ["{{base_url}}"], "path": ["api", "ventas", "1"] },
+            "description": "Respuesta esperada: 200 OK si existe, 404 Not Found si no."
+          }
+        },
+        {
+          "name": "4. Buscar ventas por texto",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/ventas/buscar?texto=Maria",
+              "host": ["{{base_url}}"], "path": ["api", "ventas", "buscar"],
+              "query": [{ "key": "texto", "value": "Maria" }]
+            },
+            "description": "Respuesta esperada: 200 OK con las ventas que coincidan por cliente o producto."
+          }
+        },
+        {
+          "name": "5. Actualizar una venta",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"cliente\": \"María Pérez\",\n  \"producto\": \"Conjunto de encaje\",\n  \"cantidad\": 3,\n  \"precio\": 89900,\n  \"fecha\": \"2026-07-24\"\n}"
+            },
+            "url": { "raw": "{{base_url}}/api/ventas/1", "host": ["{{base_url}}"], "path": ["api", "ventas", "1"] },
+            "description": "Respuesta esperada: 200 OK con la venta actualizada, 404 Not Found si no existe."
+          }
+        },
+        {
+          "name": "6. Eliminar una venta",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": { "raw": "{{base_url}}/api/ventas/1", "host": ["{{base_url}}"], "path": ["api", "ventas", "1"] },
+            "description": "Respuesta esperada: 204 No Content si se elimino, 404 Not Found si no existe."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Autenticacion",
+      "item": [
+        {
+          "name": "1. Registro exitoso",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"usuario\": \"juan\",\n  \"contrasena\": \"1234\"\n}" },
+            "url": { "raw": "{{base_url}}/api/auth/registro", "host": ["{{base_url}}"], "path": ["api", "auth", "registro"] },
+            "description": "Respuesta esperada: 201 Created, autenticacion 'Usuario registrado correctamente.'"
+          }
+        },
+        {
+          "name": "2. Registro de usuario duplicado (error esperado)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"usuario\": \"juan\",\n  \"contrasena\": \"1234\"\n}" },
+            "url": { "raw": "{{base_url}}/api/auth/registro", "host": ["{{base_url}}"], "path": ["api", "auth", "registro"] },
+            "description": "Respuesta esperada: 409 Conflict."
+          }
+        },
+        {
+          "name": "3. Login exitoso",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"usuario\": \"juan\",\n  \"contrasena\": \"1234\"\n}" },
+            "url": { "raw": "{{base_url}}/api/auth/login", "host": ["{{base_url}}"], "path": ["api", "auth", "login"] },
+            "description": "Respuesta esperada: 200 OK, 'Autenticacion satisfactoria.'"
+          }
+        },
+        {
+          "name": "4. Login fallido (contrasena incorrecta)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"usuario\": \"juan\",\n  \"contrasena\": \"clave_incorrecta\"\n}" },
+            "url": { "raw": "{{base_url}}/api/auth/login", "host": ["{{base_url}}"], "path": ["api", "auth", "login"] },
+            "description": "Respuesta esperada: 401 Unauthorized."
+          }
+        },
+        {
+          "name": "5. Login fallido (usuario inexistente)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"usuario\": \"no_existe\",\n  \"contrasena\": \"1234\"\n}" },
+            "url": { "raw": "{{base_url}}/api/auth/login", "host": ["{{base_url}}"], "path": ["api", "auth", "login"] },
+            "description": "Respuesta esperada: 401 Unauthorized."
+          }
+        }
+      ]
+    }
+  ]
+}
